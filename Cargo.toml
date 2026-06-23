@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["shared", "client", "igloo", "server", "proxy"]
+
+[profile.release-small]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

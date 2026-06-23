@@ -1,0 +1,25 @@
+[package]
+name = "igloo"
+version = "0.1.1"
+edition = "2024"
+
+[dependencies]
+client = { path = "../client" }
+shared = { path = "../shared" }
+dioxus-free-icons = { version = "0.10", features = ["lucide"] }
+tokio = { version = "1", features = ["fs"] }
+dirs = "5"
+
+cpal = "0.15"
+hound = "3.5"
+rodio = { version = "0.19", default-features = false, features = ["wav"] }
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+dioxus = { version = "0.7.9", features = ["mobile"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+ndk-context = "0.1"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+dioxus = { version = "0.7.9", features = ["desktop"] }

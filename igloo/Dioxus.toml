@@ -1,0 +1,37 @@
+[application]
+
+[bundle]
+identifier = "com.igloo.client"
+publisher = "igloo"
+
+# Microphone permission for voice messages. dx maps `permissions.microphone`
+# to `android.permission.RECORD_AUDIO` (AndroidManifest.xml) and
+# `NSMicrophoneUsageDescription` (Info.plist) automatically.
+[permissions]
+microphone = { description = "Igloo records voice messages." }
+
+# Required by `client::system_dns` on Android: it calls
+# ConnectivityManager.getActiveNetwork()/getDnsServers() to detect the OS's
+# configured resolver, both of which require ACCESS_NETWORK_STATE.
+[android.permissions]
+"android.permission.ACCESS_NETWORK_STATE" = { description = "Detect the system's DNS resolver." }
+
+[web.app]
+
+# HTML title tag content
+title = "igloo"
+
+# include `assets` in web platform
+[web.resource]
+
+# Additional CSS style files
+style = []
+
+# Additional JavaScript files
+script = []
+
+[web.resource.dev]
+
+# Javascript code file
+# serve: [dev-server] only
+script = []

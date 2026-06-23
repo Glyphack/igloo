@@ -1,0 +1,20 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+argon2 = "0.5"
+bincode = "2.0.0"
+hickory-proto = { version = "0.26", default-features = false, features = ["std"] }
+rand = "0.9"
+rand_core = { version = "0.6", features = ["getrandom"] }
+shared = { path = "../shared" }
+snow = "0.10.0"
+sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio", "macros"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+
+[dev-dependencies]
+client = { path = "../client" }

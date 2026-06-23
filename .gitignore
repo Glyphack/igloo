@@ -1,0 +1,8 @@
+/target
+igloo/android/*.keystore
+keys
+keys.pub
+*.db
+**/media/*
+**/buffers/*
+igloo.log
