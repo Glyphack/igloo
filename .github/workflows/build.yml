@@ -243,7 +243,7 @@ jobs:
 
   bundle-windows:
     name: Bundle (Windows)
-    runs-on: windows-2025-vs2026
+    runs-on: windows-latest
     needs: [cleanup-artifacts, get-version]
     if: ${{ inputs.target == 'all' || inputs.target == 'windows' }}
     steps:
